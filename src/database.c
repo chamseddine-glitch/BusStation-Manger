@@ -415,3 +415,28 @@ void afficher_stats(void) {
     printf("  Annulations    : %d\n", annules);
     printf("  Actifs         : %d / %d (%.1f%%)\n", solde, capacite, taux);
 }
+
+void rechercher_client(int client_id) {
+    if (client_id <= 0) {
+        printf("Client ID invalide.\n");
+        return;
+    }
+
+    int trouve = 0;
+    printf("\nReservations du client %d :\n", client_id);
+    for (int t = 0; t < NB_TRAJETS; t++) {
+        verrou_equitable_lecture(&base.trajets[t].verrou_equitable);
+        for (int p = 0; p < NB_PLACES; p++) {
+            if (base.trajets[t].places[p] == client_id) {
+                printf("  Trajet [%d] %s -> %s : place %d\n",
+                       t, base.trajets[t].depart, base.trajets[t].arrivee, p);
+                trouve++;
+            }
+        }
+        deverrou_equitable_lecture(&base.trajets[t].verrou_equitable);
+    }
+
+    if (trouve == 0) {
+        printf("  (aucune reservation trouvee)\n");
+    }
+}

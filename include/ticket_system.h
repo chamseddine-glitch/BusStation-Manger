@@ -118,6 +118,7 @@ int consulter(int trajet_id);
 int transferer_place(int trajet_src, int trajet_dst, int client_id);
 void afficher_passagers(int trajet_id);
 void afficher_stats(void);
+void rechercher_client(int client_id);
 
 int reserver_aller_retour(int t1, int t2, int client_id);
 int reserver_aller_retour_trylock(int t1, int t2, int client_id);

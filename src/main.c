@@ -78,6 +78,7 @@ static void mode_interactif(void) {
         printf("5. Reserver aller-retour\n");
         printf("6. Afficher passagers d'un trajet\n");
         printf("7. Afficher statistiques globales\n");
+        printf("8. Rechercher reservations d'un client\n");
         printf("0. Quitter\n");
         printf("Choix : ");
 
@@ -145,6 +146,12 @@ static void mode_interactif(void) {
             }
         } else if (choix == 7) {
             afficher_stats();
+        } else if (choix == 8) {
+            int client;
+            printf("Client ID : ");
+            if (scanf("%d", &client) == 1) {
+                rechercher_client(client);
+            }
         }
     }
 
