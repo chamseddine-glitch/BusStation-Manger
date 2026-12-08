@@ -377,3 +377,41 @@ int transferer_place(int trajet_src, int trajet_dst, int client_id) {
 
     return (pos_src != -1 && pos_dst != -1) ? pos_dst : -1;
 }
+
+void afficher_passagers(int trajet_id) {
+    if (trajet_id < 0 || trajet_id >= NB_TRAJETS) {
+        printf("Trajet invalide.\n");
+        return;
+    }
+
+    verrou_equitable_lecture(&base.trajets[trajet_id].verrou_equitable);
+    printf("\nPassagers trajet [%d] %s -> %s :\n",
+           trajet_id, base.trajets[trajet_id].depart, base.trajets[trajet_id].arrivee);
+    int count = 0;
+    for (int i = 0; i < NB_PLACES; i++) {
+        if (base.trajets[trajet_id].places[i] != 0) {
+            printf("  Place %2d : Client %d\n", i, base.trajets[trajet_id].places[i]);
+            count++;
+        }
+    }
+    if (count == 0) {
+        printf("  (aucune reservation)\n");
+    }
+    deverrou_equitable_lecture(&base.trajets[trajet_id].verrou_equitable);
+}
+
+void afficher_stats(void) {
+    pthread_mutex_lock(&base.verrou_stats);
+    int vendus = base.billets_vendus;
+    int annules = base.annulations;
+    pthread_mutex_unlock(&base.verrou_stats);
+
+    int solde = vendus - annules;
+    int capacite = NB_TRAJETS * NB_PLACES;
+    double taux = capacite > 0 ? (100.0 * solde / capacite) : 0.0;
+
+    printf("\nStatistiques globales :\n");
+    printf("  Billets vendus : %d\n", vendus);
+    printf("  Annulations    : %d\n", annules);
+    printf("  Actifs         : %d / %d (%.1f%%)\n", solde, capacite, taux);
+}
