@@ -76,6 +76,8 @@ static void mode_interactif(void) {
         printf("3. Annuler une place\n");
         printf("4. Transferer une place\n");
         printf("5. Reserver aller-retour\n");
+        printf("6. Afficher passagers d'un trajet\n");
+        printf("7. Afficher statistiques globales\n");
         printf("0. Quitter\n");
         printf("Choix : ");
 
@@ -135,6 +137,14 @@ static void mode_interactif(void) {
                     printf("Echec de l'aller-retour.\n");
                 }
             }
+        } else if (choix == 6) {
+            int trajet;
+            printf("Trajet ID (0-%d) : ", NB_TRAJETS - 1);
+            if (scanf("%d", &trajet) == 1) {
+                afficher_passagers(trajet);
+            }
+        } else if (choix == 7) {
+            afficher_stats();
         }
     }
 
